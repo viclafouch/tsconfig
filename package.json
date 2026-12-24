@@ -37,19 +37,22 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|test)$/\"",
+    "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|fallow|test)$/\"",
     "typecheck": "tsrs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
     "test": "vitest run",
     "prepublishOnly": "pnpm run check",
     "release": "pnpm publish"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@viclafouch/fallow-config": "^1.0.1",
     "@viclafouch/oxc-config": "^4.0.0",
+    "fallow": "~4.0.0",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
