@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@viclafouch/oxc-config': file:/private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz
-
 importers:
 
   .:
@@ -192,8 +189,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@viclafouch/oxc-config':
-        specifier: file:/private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz
-        version: file:../../../../../../private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
+        specifier: ^4.0.0
+        version: 4.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
       oxfmt:
         specifier: ~0.84.0
         version: 0.84.0
@@ -771,9 +768,8 @@ packages:
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@viclafouch/oxc-config@file:../../../../../../private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz':
-    resolution: {integrity: sha512-DdRNQaR36hX9Zsc7PtexPW7EvGnMv/+q6RvQ9fnp7kZFvOIAyOSropxoefLHLI1zYy7d1nr8uBlJPL/cq+lYHg==, tarball: file:../../../../../../private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz}
-    version: 4.0.0
+  '@viclafouch/oxc-config@4.0.0':
+    resolution: {integrity: sha512-BKbkrTyLeLjX7KLSyFk+SYz1/pS1WtIzZEWUkGf+356kXXYhc6bwUct1bbTzXRU2YcqblcEnRJbXZaJb4IHogA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@inlang/paraglide-js': '>= 2.29'
@@ -1415,7 +1411,7 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@viclafouch/oxc-config@file:../../../../../../private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
+  '@viclafouch/oxc-config@4.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
     dependencies:
       '@oxlint/plugins': 1.99.0
       oxlint: 1.99.0

@@ -7,6 +7,3 @@ minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@viclafouch/*'
-
-overrides:
-  '@viclafouch/oxc-config': 'file:/private/tmp/claude-501/-Users-victordelafouchardiere-Desktop-code/5873fbf8-436f-411d-bd2d-778446b35ff2/scratchpad/pack/oxc-config-4.tgz'

@@ -72,6 +72,11 @@ describe('configs', () => {
         error: 'TS7030'
       },
       {
+        title: 'code after a return',
+        code: 'export const read = () => { return 1; read() }\n',
+        error: 'TS7027'
+      },
+      {
         title: 'an untyped parameter',
         code: 'export const read = (name) => name\n',
         error: 'TS7006'
