@@ -37,18 +37,20 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|test)$/\"",
     "typecheck": "tsrs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
-    "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "prepublishOnly": "pnpm run check",
     "release": "pnpm publish"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@viclafouch/oxc-config": "^4.0.0",
+    "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
     "tsrs": "^7.1.0",
