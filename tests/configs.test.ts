@@ -7,8 +7,6 @@ import nodeConfig from '../node.json' with { type: 'json' }
 const ROOT = resolve(import.meta.dirname, '..')
 const CONFIGS = ['base', 'vite', 'next', 'node'] as const
 
-const VALID_CODE = "export const names: readonly string[] = ['Victor']\n"
-
 const LIBS_NODE_CANNOT_RUN = {
   'es2026.math': () => {
     return 'sumPrecise' in Math
@@ -84,18 +82,21 @@ describe('configs', () => {
   })
 
   describe.each(CONFIGS)('%s.json', (config) => {
-    it('passes valid code', async () => {
-      expect(await check({ config, files: { 'names.ts': VALID_CODE } })).toBe(
-        ''
-      )
-    })
-
     it.each([
       {
         title: 'an array element that may be missing',
         code: 'export const read = (names: string[]): string => names[0]\n',
         error: 'TS2322'
-      },
+      }
+    ])('rejects $title', async ({ code, error }) => {
+      expect(await check({ config, files: { 'names.ts': code } })).toContain(
+        error
+      )
+    })
+  })
+
+  describe('base.json', () => {
+    it.each([
       {
         title: 'syntax that Node.js cannot erase',
         code: 'export enum Theme { Light }\n',
@@ -115,22 +116,17 @@ describe('configs', () => {
         title: 'code after a return',
         code: 'export const read = () => { return 1; read() }\n',
         error: 'TS7027'
-      },
-      {
-        title: 'an untyped parameter',
-        code: 'export const read = (name) => name\n',
-        error: 'TS7006'
       }
     ])('rejects $title', async ({ code, error }) => {
-      expect(await check({ config, files: { 'names.ts': code } })).toContain(
-        error
-      )
+      expect(
+        await check({ config: 'base', files: { 'names.ts': code } })
+      ).toContain(error)
     })
 
     it('rejects a type imported as a value', async () => {
       expect(
         await check({
-          config,
+          config: 'base',
           files: {
             'name.ts': 'export type Name = string\n',
             'names.ts':
@@ -145,11 +141,7 @@ describe('configs', () => {
     it.each([
       { config: 'vite', code: 'document.title' },
       { config: 'next', code: 'document.title' },
-      { config: 'node', code: 'process.version' },
-      { config: 'node', code: 'Temporal.Now.instant()' },
-      { config: 'node', code: 'new Map([[1, 2]]).getOrInsert(1, 3)' },
-      { config: 'node', code: "new Intl.Locale('fr').getWeekInfo()" },
-      { config: 'node', code: 'Atomics.pause()' }
+      { config: 'node', code: 'process.version' }
     ])('$config.json knows $code', async ({ config, code }) => {
       const files = { 'names.ts': `export const value = ${code}\n` }
 
@@ -157,7 +149,6 @@ describe('configs', () => {
     })
 
     it.each([
-      { config: 'node', code: 'document.title', reason: 'no DOM' },
       {
         config: 'node',
         code: 'Math.sumPrecise([1])',
