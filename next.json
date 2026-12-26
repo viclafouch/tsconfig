@@ -3,7 +3,7 @@
   "display": "A Next.js app",
   "extends": "./base.json",
   "compilerOptions": {
-    "lib": ["esnext", "dom"],
+    "lib": ["es2023", "dom"],
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [{ "name": "next" }]

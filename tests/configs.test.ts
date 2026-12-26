@@ -158,6 +158,11 @@ describe('configs', () => {
         config: 'vite',
         code: 'new Set([1]).union(new Set([2]))',
         reason: 'over the browser floor'
+      },
+      {
+        config: 'next',
+        code: 'new Set([1]).union(new Set([2]))',
+        reason: 'over the browser floor'
       }
     ])('$config.json rejects $code: $reason', async ({ config, code }) => {
       const files = { 'names.ts': `export const value = ${code}\n` }
