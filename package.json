@@ -50,9 +50,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@viclafouch/fallow-config": "^1.0.1",
-    "@viclafouch/oxc-config": "^4.0.0",
-    "fallow": "~4.0.0",
+    "@viclafouch/fallow-config": "^1.1.0",
+    "@viclafouch/oxc-config": "^5.0.0",
+    "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
