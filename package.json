@@ -1,6 +1,6 @@
 {
   "name": "@viclafouch/tsconfig",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "The strict TypeScript configs of my projects: Vite, Next.js and Node.js.",
   "keywords": [
     "config",
