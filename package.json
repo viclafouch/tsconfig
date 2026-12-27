@@ -59,10 +59,14 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@types/node": ">= 26"
+    "@types/node": ">= 26",
+    "tsrs": ">= 7.1.0"
   },
   "peerDependenciesMeta": {
     "@types/node": {
+      "optional": true
+    },
+    "tsrs": {
       "optional": true
     }
   },
