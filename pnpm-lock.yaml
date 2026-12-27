@@ -189,11 +189,11 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@viclafouch/fallow-config':
-        specifier: ^1.1.0
-        version: 1.1.0(fallow@4.0.1)
+        specifier: ^1.2.0
+        version: 1.2.0(fallow@4.0.1)
       '@viclafouch/oxc-config':
-        specifier: ^5.0.0
-        version: 5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
+        specifier: ^6.0.0
+        version: 6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
       fallow:
         specifier: ~4.0.1
         version: 4.0.1
@@ -821,19 +821,19 @@ packages:
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@viclafouch/fallow-config@1.1.0':
-    resolution: {integrity: sha512-dsUEzpKqhToTizEzXfxppp09gCIXICA5b7PPuxoleaH3cxgm874itDqjxNGzSpYAbKGcugkSMm8xNcI3u1ca1w==}
+  '@viclafouch/fallow-config@1.2.0':
+    resolution: {integrity: sha512-yEQEiOE12MJvdvCjJza3V8eWn1Xl8lYn8X6lh04JsUROwevSgATJuuko6c9NBN3tqF8sjtCX/EyuBtoR19GALw==}
     engines: {node: '>=26'}
     peerDependencies:
       fallow: '>= 4.0.1'
 
-  '@viclafouch/oxc-config@5.0.0':
-    resolution: {integrity: sha512-F/D+kKIiWXHhhao0sxExjv0dGAV0pDUjz0X9wvN7kYjbtEvxk99yIStj35peTZnc3An/KD2zEWEsY3DQ7mJ6qg==}
+  '@viclafouch/oxc-config@6.0.0':
+    resolution: {integrity: sha512-x0Ezo4yqgcKtV/O9+icb6TzG6WWw+I/30JLI+wO7mj1NnHJprmKoLiR2teO5DjAqE2BXDRbC8djOWwPZ8kmbMw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@inlang/paraglide-js': '>= 2.29'
       '@tanstack/eslint-plugin-query': '>= 5'
-      '@tanstack/eslint-plugin-router': '>= 1.162'
+      '@tanstack/eslint-plugin-router': '>= 1.163'
       eslint-plugin-playwright: '>= 2'
       eslint-plugin-react-native: '>= 5'
       eslint-plugin-storybook: '>= 11.1'
@@ -1558,11 +1558,11 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@viclafouch/fallow-config@1.1.0(fallow@4.0.1)':
+  '@viclafouch/fallow-config@1.2.0(fallow@4.0.1)':
     dependencies:
       fallow: 4.0.1
 
-  '@viclafouch/oxc-config@5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
+  '@viclafouch/oxc-config@6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
     dependencies:
       '@oxlint/plugins': 1.99.0
       oxlint: 1.99.0
