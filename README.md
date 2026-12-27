@@ -49,7 +49,4 @@ A server that needs more names it. Node.js 26 has `Temporal`, and the browsers o
 
 `exactOptionalPropertyTypes` stays off: the types of TanStack Router [do not support it yet](https://github.com/TanStack/router/issues/5265).
 
-## Requirements
-
-- Node.js >= 26
-- `tsrs` 7.1 or later, or `typescript` 7.1 or later
+The versions it needs are the `engines` and the `peerDependencies` of [`package.json`](package.json). `typescript` works too, from the same version as `tsrs`.
