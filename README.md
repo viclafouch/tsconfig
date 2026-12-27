@@ -37,7 +37,15 @@ The strict TypeScript configs of my projects, for `tsrs`, the Rust port of TypeS
    { "scripts": { "typecheck": "tsrs" } }
    ```
 
-A project keeps in its own `tsconfig.json` what its product forces: `paths`, `types`, `include`, and a `lib` that matches its browser floor. `vite.json` starts at ES2023, the floor of Safari 16.4.
+A project keeps in its own `tsconfig.json` what its product forces: `paths`, `types`, `include`, and a `lib` that matches its browser floor. `vite.json` and `next.json` start at ES2023, the floor of Safari 16.4.
+
+That floor holds the built-ins of JavaScript only. `dom` still accepts a recent browser API that Safari 16.4 lacks.
+
+A server that needs more names it. Node.js 26 has `Temporal`, and the browsers of the floor do not. The whole program then sees it, the client code too:
+
+```json
+{ "compilerOptions": { "lib": ["es2023", "dom", "esnext.temporal"] } }
+```
 
 `exactOptionalPropertyTypes` stays off: the types of TanStack Router [do not support it yet](https://github.com/TanStack/router/issues/5265).
 
